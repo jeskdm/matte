@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Matematikk steg for steg</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#1c1c1c;color-scheme:light;font:18px/1.5 Verdana,sans-serif}
+main{max-width:460px;margin:auto;padding:clamp(48px,14vh,140px) 20px}h1{font:700 34px/1.1 "Trebuchet MS",sans-serif;margin:0 0 20px}label{font-weight:700}
+input,button{font:inherit;width:100%;min-height:52px;border-radius:12px;border:2px solid #1f5f99;padding:8px 16px;margin-top:8px;background:#fff;color:inherit}
+button{background:#1f5f99;color:#fff;font-weight:700;margin-top:14px;cursor:pointer}:focus-visible{outline:3px solid #d9780a;outline-offset:2px}#m{min-height:1.5em;margin:14px 0 0}</style></head><body>
+<main id="lock" hidden><h1>Matematikk steg for steg</h1><form id="f"><label for="p">Passord</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" required><button>Åpne</button><p id="m" role="status"></p></form></main>
+<noscript>Siden trenger JavaScript.</noscript>
+<script>
+{
+// Innholdet er kryptert med AES-GCM. Nøkkelen lages av passordet.
+const D={"s": "TWAnmY2EreOfdCj1npv4uQ==", "n": 600000, "iv": "MElr7QShiSCwpLHZ", "d": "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"};
+const by=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),$=i=>document.getElementById(i),K='matte-nokkel';
+const mem=v=>{try{if(v===undefined)return localStorage.getItem(K);localStorage.setItem(K,v)}catch(e){return null}};
+async function open(raw){
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:by(D.iv)},k,by(D.d)));
+  mem(btoa(String.fromCharCode(...raw)));
+  // vent til siden er ferdig lastet, ellers blir låsesiden liggende igjen
+  if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));
+  await new Promise(r=>setTimeout(r));
+  document.open();document.write(t);document.close();
+}
+async function derive(p){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:by(D.s),iterations:D.n},k,256));
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();$('m').textContent='Åpner …';
+  try{await open(await derive($('p').value))}
+  catch(x){$('m').textContent=window.crypto&&crypto.subtle?'Feil passord. Prøv igjen.':'Nettleseren støtter ikke dette. Prøv en nyere nettleser.';$('p').select()}
+};
+(async()=>{const s=mem();if(s)try{return await open(by(s))}catch(e){}$('lock').hidden=false;$('p').focus()})();
+}
+</script></body></html>
